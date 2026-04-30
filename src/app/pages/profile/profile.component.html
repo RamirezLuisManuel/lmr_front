@@ -1,0 +1,183 @@
+<div class="container-fluid px-4 py-4 animate-fade-in-up">
+  <!-- Header -->
+  <div class="d-flex align-items-center mb-4">
+    <div class="profile-icon-header me-3">
+      <i class="bi bi-person-circle"></i>
+    </div>
+    <div>
+      <h1 class="page-title mb-0">Mi Perfil</h1>
+      <p class="page-subtitle mb-0">Actualiza tus datos personales</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-success" role="status"></div>
+      <p class="text-muted mt-2">Cargando perfil...</p>
+    </div>
+  } @else {
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <!-- Tarjeta de perfil -->
+        <div class="card-clean p-4 mb-4">
+          <!-- Avatar con iniciales -->
+          <div class="text-center mb-4">
+            <div class="profile-avatar">
+              {{ getInitials() }}
+            </div>
+            <p class="mt-2 mb-0 text-muted small">
+              <i class="bi bi-at me-1"></i>
+              <span class="fw-medium">{{ currentUser?.username }}</span>
+            </p>
+            <p class="text-muted small mt-1">
+              <i class="bi bi-lock-fill me-1"></i>
+              El nombre de usuario no puede modificarse
+            </p>
+          </div>
+
+          <!-- Formulario de edición -->
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="profileName" class="form-label">
+                <i class="bi bi-person me-1"></i> Nombre
+              </label>
+              <input type="text" id="profileName" class="form-control"
+                     formControlName="name"
+                     placeholder="Tu nombre"
+                     [class.is-invalid]="isFieldInvalid('name')">
+              @if (isFieldInvalid('name')) {
+                <div class="invalid-feedback">
+                  @if (profileForm.get('name')?.errors?.['required']) {
+                    El nombre es obligatorio
+                  }
+                  @if (profileForm.get('name')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (profileForm.get('name')?.errors?.['maxlength']) {
+                    Máximo 150 caracteres
+                  }
+                  @if (profileForm.get('name')?.errors?.['whitespace']) {
+                    No puede contener solo espacios
+                  }
+                  @if (profileForm.get('name')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (profileForm.get('name')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (profileForm.get('name')?.errors?.['onlyLetters']) {
+                    Solo se permiten letras, sin números ni símbolos
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Apellido -->
+            <div class="mb-3">
+              <label for="profileLastname" class="form-label">
+                <i class="bi bi-person me-1"></i> Apellido
+              </label>
+              <input type="text" id="profileLastname" class="form-control"
+                     formControlName="lastname"
+                     placeholder="Tu apellido"
+                     [class.is-invalid]="isFieldInvalid('lastname')">
+              @if (isFieldInvalid('lastname')) {
+                <div class="invalid-feedback">
+                  @if (profileForm.get('lastname')?.errors?.['required']) {
+                    El apellido es obligatorio
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['maxlength']) {
+                    Máximo 250 caracteres
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['whitespace']) {
+                    No puede contener solo espacios
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (profileForm.get('lastname')?.errors?.['onlyLetters']) {
+                    Solo se permiten letras, sin números ni símbolos
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Separador -->
+            <hr class="my-4">
+            <p class="text-muted small mb-3">
+              <i class="bi bi-shield-lock me-1"></i>
+              Cambio de contraseña — Deja en blanco para no cambiarla
+            </p>
+
+            <!-- Nueva contraseña -->
+            <div class="mb-3">
+              <label for="profilePassword" class="form-label">
+                <i class="bi bi-lock me-1"></i> Nueva contraseña
+              </label>
+              <input type="password" id="profilePassword" class="form-control"
+                     formControlName="password"
+                     placeholder="Nueva contraseña (opcional)"
+                     [class.is-invalid]="isFieldInvalid('password')"
+                     autocomplete="new-password">
+              @if (isFieldInvalid('password')) {
+                <div class="invalid-feedback">
+                  @if (profileForm.get('password')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (profileForm.get('password')?.errors?.['maxlength']) {
+                    Máximo 100 caracteres
+                  }
+                  @if (profileForm.get('password')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (profileForm.get('password')?.errors?.['injection']) {
+                    Contiene caracteres no permitidos
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="mb-4">
+              <label for="profilePasswordConfirm" class="form-label">
+                <i class="bi bi-lock-fill me-1"></i> Confirmar contraseña
+              </label>
+              <input type="password" id="profilePasswordConfirm" class="form-control"
+                     formControlName="passwordConfirm"
+                     placeholder="Repite la nueva contraseña"
+                     [class.is-invalid]="isPasswordMismatch()"
+                     autocomplete="new-password">
+              @if (isPasswordMismatch()) {
+                <div class="invalid-feedback d-block">
+                  Las contraseñas no coinciden
+                </div>
+              }
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-light rounded-pill px-4"
+                      (click)="resetForm()" [disabled]="submitting">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Cancelar
+              </button>
+              <button type="submit" class="btn btn-gradient rounded-pill px-4"
+                      [disabled]="submitting || profileForm.invalid" id="btn-save-profile">
+                @if (submitting) {
+                  <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                <i class="bi bi-check-lg me-1"></i> Guardar cambios
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+</div>

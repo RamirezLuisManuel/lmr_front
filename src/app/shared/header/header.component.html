@@ -1,0 +1,87 @@
+<nav class="navbar navbar-expand-lg navbar-dark header-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center" routerLink="/dashboard">
+      <i class="bi bi-check2-square me-2 fs-4"></i>
+      <span class="fw-bold">LMRR</span>
+      <span class="fw-light ms-1 opacity-75">Tasks</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu" aria-controls="navMenu"
+            aria-expanded="false" aria-label="Toggle navigation"
+            (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen" id="navMenu">
+      @if (user) {
+        <!-- Menú principal — se muestra cuando el perfil ya cargó -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }">
+              <i class="bi bi-house-door me-1"></i> Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/tasks" routerLinkActive="active">
+              <i class="bi bi-list-task me-1"></i> Tareas
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/users" routerLinkActive="active">
+              <i class="bi bi-people me-1"></i> Usuarios
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-info d-none d-md-flex align-items-center">
+            <div class="user-avatar">
+              {{ getInitials() }}
+            </div>
+            <!-- Nombre completo con enlace al perfil -->
+            <a routerLink="/profile" class="user-name-link ms-2">
+              {{ user.name }} {{ user.lastname }}
+            </a>
+          </div>
+          <!-- Enlace a perfil visible en móvil -->
+          <a routerLink="/profile" class="btn btn-outline-light btn-sm px-3 rounded-pill d-md-none"
+             id="btn-profile-mobile">
+            <i class="bi bi-person-circle me-1"></i> Perfil
+          </a>
+          <button class="btn btn-outline-light btn-sm px-3 rounded-pill"
+                  (click)="onLogout()" id="btn-logout">
+            <i class="bi bi-box-arrow-right me-1"></i> Salir
+          </button>
+        </div>
+
+      } @else if (isAuthenticated) {
+        <!-- Estado de carga: hay token pero el perfil aún no llegó del servidor -->
+        <!-- Muestra la navegación básica para que no desaparezca el menú -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/dashboard" routerLinkActive="active"
+               [routerLinkActiveOptions]="{ exact: true }">
+              <i class="bi bi-house-door me-1"></i> Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/tasks" routerLinkActive="active">
+              <i class="bi bi-list-task me-1"></i> Tareas
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/users" routerLinkActive="active">
+              <i class="bi bi-people me-1"></i> Usuarios
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <div class="loading-skeleton-avatar"></div>
+          <div class="loading-skeleton-text"></div>
+        </div>
+      }
+    </div>
+  </div>
+</nav>

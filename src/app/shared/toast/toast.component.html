@@ -1,0 +1,28 @@
+<div class="toast-container">
+  @for (toast of toasts; track toast.id) {
+    <div class="toast-item animate-fade-in-up"
+         [class.toast-success]="toast.type === 'success'"
+         [class.toast-error]="toast.type === 'error'"
+         [class.toast-warning]="toast.type === 'warning'"
+         [class.toast-info]="toast.type === 'info'">
+      <div class="d-flex align-items-center gap-2">
+        @if (toast.type === 'success') {
+          <i class="bi bi-check-circle-fill"></i>
+        }
+        @if (toast.type === 'error') {
+          <i class="bi bi-x-circle-fill"></i>
+        }
+        @if (toast.type === 'warning') {
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        }
+        @if (toast.type === 'info') {
+          <i class="bi bi-info-circle-fill"></i>
+        }
+        <span>{{ toast.message }}</span>
+      </div>
+      <button class="toast-close" (click)="removeToast(toast.id)">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+  }
+</div>

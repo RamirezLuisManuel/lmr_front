@@ -1,0 +1,84 @@
+.header-nav {
+  background: var(--gradient-header);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.6rem 0;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  opacity: 0.85;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+/* Enlace al perfil con nombre del usuario */
+.user-name-link {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.user-name-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Skeleton de carga mientras el perfil llega del servidor */
+@keyframes shimmer {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.4; }
+}
+
+.loading-skeleton-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.loading-skeleton-text {
+  width: 100px;
+  height: 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+

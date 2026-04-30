@@ -1,0 +1,300 @@
+/* ===== LMRR Frontend - Global Styles ===== */
+
+:root {
+  /* Greens */
+  --color-green-50: #e8f5e9;
+  --color-green-100: #c8e6c9;
+  --color-green-200: #a5d6a7;
+  --color-green-300: #81c784;
+  --color-green-400: #66bb6a;
+  --color-green-500: #4caf50;
+  --color-green-600: #43a047;
+  --color-green-700: #388e3c;
+
+  /* Blues */
+  --color-blue-50: #e3f2fd;
+  --color-blue-100: #bbdefb;
+  --color-blue-200: #90caf9;
+  --color-blue-300: #64b5f6;
+  --color-blue-400: #42a5f5;
+  --color-blue-500: #2196f3;
+
+  /* Neutrals */
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #2d3748;
+  --color-text-muted: #718096;
+  --color-border: #e2e8f0;
+
+  /* Accent gradient */
+  --gradient-primary: linear-gradient(135deg, #43a047 0%, #42a5f5 100%);
+  --gradient-header: linear-gradient(135deg, #2e7d32 0%, #1565c0 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-green-300);
+  border-radius: 3px;
+}
+
+/* ===== Custom Button Styles ===== */
+.btn-gradient {
+  background: var(--gradient-primary);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(67, 160, 71, 0.3);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(67, 160, 71, 0.4);
+  color: #fff;
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+.btn-soft-green {
+  background-color: var(--color-green-50);
+  color: var(--color-green-700);
+  border: 1px solid var(--color-green-200);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-soft-green:hover {
+  background-color: var(--color-green-100);
+  color: var(--color-green-700);
+  border-color: var(--color-green-300);
+}
+
+.btn-soft-blue {
+  background-color: var(--color-blue-50);
+  color: #1565c0;
+  border: 1px solid var(--color-blue-200);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-soft-blue:hover {
+  background-color: var(--color-blue-100);
+  color: #1565c0;
+  border-color: var(--color-blue-300);
+}
+
+.btn-soft-danger {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-soft-danger:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* ===== Card Styles ===== */
+.card-clean {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.card-clean:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Table Styles ===== */
+.table-clean {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-clean thead th {
+  background: var(--gradient-header);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+  border: none;
+}
+
+.table-clean thead th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.table-clean thead th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+.table-clean tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.table-clean tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table-clean tbody tr:hover {
+  background-color: var(--color-green-50);
+}
+
+.table-clean tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 12px;
+}
+
+.table-clean tbody tr:last-child td:last-child {
+  border-radius: 0 0 12px 0;
+}
+
+/* ===== Form Styles ===== */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-green-400);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  transition: all 0.2s ease;
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* ===== Badge Styles ===== */
+.badge-priority-high {
+  background-color: #fef3c7;
+  color: #92400e;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.badge-priority-low {
+  background-color: var(--color-blue-50);
+  color: #1565c0;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+/* ===== Toast ===== */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ===== Modal backdrop ===== */
+.modal-backdrop-custom {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 20px 24px;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 16px 24px;
+}
+
+/* ===== Page Title ===== */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.page-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}

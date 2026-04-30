@@ -1,0 +1,230 @@
+<div class="container-fluid px-4 py-4 animate-fade-in-up">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="page-title">
+        <i class="bi bi-list-task me-2" style="color: var(--color-green-500);"></i>Mis Tareas
+      </h1>
+      <p class="page-subtitle">Gestiona y organiza tus tareas</p>
+    </div>
+    <button class="btn btn-gradient rounded-pill px-4" (click)="openCreateModal()" id="btn-new-task">
+      <i class="bi bi-plus-lg me-1"></i> Nueva Tarea
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card-clean overflow-hidden">
+    @if (loading) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success" role="status"></div>
+        <p class="text-muted mt-2">Cargando tareas...</p>
+      </div>
+    } @else if (tasks.length === 0) {
+      <div class="text-center py-5">
+        <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+        <p class="text-muted mt-3 mb-1 fw-medium">No tienes tareas</p>
+        <p class="text-muted small">Crea una nueva tarea para comenzar</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-clean mb-0">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th style="width: 120px;">Prioridad</th>
+              <th style="width: 140px;" class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (task of tasks; track task.id; let i = $index) {
+              <tr>
+                <td class="text-muted">{{ i + 1 }}</td>
+                <td class="fw-medium">{{ task.name }}</td>
+                <td class="text-muted">{{ task.description | slice:0:80 }}{{ task.description.length > 80 ? '...' : '' }}</td>
+                <td>
+                  @if (task.priority) {
+                    <span class="badge-priority-high">
+                      <i class="bi bi-arrow-up me-1"></i>Alta
+                    </span>
+                  } @else {
+                    <span class="badge-priority-low">
+                      <i class="bi bi-arrow-down me-1"></i>Normal
+                    </span>
+                  }
+                </td>
+                <td class="text-center">
+                  <button class="btn btn-soft-blue btn-sm me-1 rounded-pill"
+                          (click)="openEditModal(task)"
+                          title="Editar">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-soft-danger btn-sm rounded-pill"
+                          (click)="confirmDelete(task)"
+                          title="Eliminar">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <!-- Modal Crear/Editar -->
+  @if (showModal) {
+    <div class="modal-overlay animate-fade-in" (click)="closeModal()">
+      <div class="modal-box animate-fade-in-up" (click)="$event.stopPropagation()">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">
+            @if (editingTask) {
+              <i class="bi bi-pencil-square me-2 text-primary"></i>Editar Tarea
+            } @else {
+              <i class="bi bi-plus-circle me-2 text-success"></i>Nueva Tarea
+            }
+          </h5>
+          <button class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <form [formGroup]="taskForm" (ngSubmit)="onSubmitTask()">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="taskName" class="form-label">Nombre</label>
+              <input type="text" id="taskName" class="form-control"
+                     formControlName="name"
+                     placeholder="Nombre de la tarea"
+                     [class.is-invalid]="isFieldInvalid('name')">
+              @if (isFieldInvalid('name')) {
+                <div class="invalid-feedback">
+                  @if (taskForm.get('name')?.errors?.['required']) {
+                    El nombre es obligatorio
+                  }
+                  @if (taskForm.get('name')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (taskForm.get('name')?.errors?.['maxlength']) {
+                    Máximo 100 caracteres
+                  }
+                  @if (taskForm.get('name')?.errors?.['whitespace']) {
+                    No puede contener solo espacios en blanco
+                  }
+                  @if (taskForm.get('name')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (taskForm.get('name')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (taskForm.get('name')?.errors?.['injection']) {
+                    Contiene caracteres no permitidos ( &lt; &gt; llaves, etc. )
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Descripción -->
+            <div class="mb-3">
+              <label for="taskDesc" class="form-label">Descripción</label>
+              <textarea id="taskDesc" class="form-control" rows="3"
+                        formControlName="description"
+                        placeholder="Describe la tarea"
+                        [class.is-invalid]="isFieldInvalid('description')"></textarea>
+              @if (isFieldInvalid('description')) {
+                <div class="invalid-feedback">
+                  @if (taskForm.get('description')?.errors?.['required']) {
+                    La descripción es obligatoria
+                  }
+                  @if (taskForm.get('description')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (taskForm.get('description')?.errors?.['maxlength']) {
+                    Máximo 500 caracteres
+                  }
+                  @if (taskForm.get('description')?.errors?.['whitespace']) {
+                    No puede contener solo espacios en blanco
+                  }
+                  @if (taskForm.get('description')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (taskForm.get('description')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (taskForm.get('description')?.errors?.['injection']) {
+                    Contiene caracteres no permitidos ( llaves, corchetes, comillas, etc. )
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Prioridad -->
+            <div class="mb-4">
+              <label class="form-label">Prioridad</label>
+              <div class="d-flex gap-3">
+                <div class="form-check priority-option" [class.selected]="taskForm.get('priority')?.value === true">
+                  <input class="form-check-input" type="radio" id="priorityHigh"
+                         [checked]="taskForm.get('priority')?.value === true"
+                         (change)="taskForm.patchValue({ priority: true })">
+                  <label class="form-check-label" for="priorityHigh">
+                    <i class="bi bi-arrow-up text-warning me-1"></i> Alta
+                  </label>
+                </div>
+                <div class="form-check priority-option" [class.selected]="taskForm.get('priority')?.value === false">
+                  <input class="form-check-input" type="radio" id="priorityNormal"
+                         [checked]="taskForm.get('priority')?.value === false"
+                         (change)="taskForm.patchValue({ priority: false })">
+                  <label class="form-check-label" for="priorityNormal">
+                    <i class="bi bi-arrow-down text-info me-1"></i> Normal
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-light rounded-pill px-4" (click)="closeModal()">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-gradient rounded-pill px-4"
+                      [disabled]="submitting">
+                @if (submitting) {
+                  <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                {{ editingTask ? 'Actualizar' : 'Crear' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modal Confirmar eliminación -->
+  @if (showDeleteModal) {
+    <div class="modal-overlay animate-fade-in" (click)="showDeleteModal = false">
+      <div class="modal-box modal-sm animate-fade-in-up" (click)="$event.stopPropagation()">
+        <div class="text-center p-4">
+          <div class="delete-icon mb-3">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+          <h5 class="fw-bold mb-2">¿Eliminar tarea?</h5>
+          <p class="text-muted mb-4">
+            Se eliminará <strong>"{{ taskToDelete?.name }}"</strong>. Esta acción no se puede deshacer.
+          </p>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-light rounded-pill px-4" (click)="showDeleteModal = false">
+              Cancelar
+            </button>
+            <button class="btn btn-danger rounded-pill px-4" (click)="deleteTask()"
+                    [disabled]="submitting">
+              @if (submitting) {
+                <span class="spinner-border spinner-border-sm me-1"></span>
+              }
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

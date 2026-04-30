@@ -1,0 +1,68 @@
+.welcome-card {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(67, 160, 71, 0.25);
+}
+
+.welcome-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.welcome-text {
+  opacity: 0.9;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.stat-card {
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.bg-green-light {
+  background: var(--color-green-50);
+  color: var(--color-green-600);
+}
+
+.bg-amber-light {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.bg-blue-light {
+  background: var(--color-blue-50);
+  color: #1565c0;
+}

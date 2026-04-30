@@ -1,0 +1,115 @@
+<div class="container-fluid px-4 py-4 animate-fade-in-up">
+  <!-- Bienvenida -->
+  <div class="welcome-card mb-4">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1 class="welcome-title">
+          ¡Hola, {{ user?.name }}! 👋
+        </h1>
+        <p class="welcome-text">
+          Bienvenido al panel de administración. Aquí puedes gestionar tus tareas y usuarios.
+        </p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a routerLink="/tasks" class="btn btn-gradient rounded-pill px-4">
+          <i class="bi bi-plus-lg me-1"></i> Nueva Tarea
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card card-clean p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="stat-label">Total Tareas</p>
+            <h2 class="stat-value">{{ totalTasks }}</h2>
+          </div>
+          <div class="stat-icon bg-green-light">
+            <i class="bi bi-list-task"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card card-clean p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="stat-label">Alta Prioridad</p>
+            <h2 class="stat-value">{{ highPriorityTasks }}</h2>
+          </div>
+          <div class="stat-icon bg-amber-light">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card card-clean p-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="stat-label">Prioridad Normal</p>
+            <h2 class="stat-value">{{ normalTasks }}</h2>
+          </div>
+          <div class="stat-icon bg-blue-light">
+            <i class="bi bi-check-circle"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tareas recientes -->
+  <div class="card-clean p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h5 class="fw-bold mb-0">
+        <i class="bi bi-clock-history me-2 text-muted"></i>Tareas recientes
+      </h5>
+      <a routerLink="/tasks" class="btn btn-soft-green btn-sm rounded-pill px-3">
+        Ver todas <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    @if (recentTasks.length === 0) {
+      <div class="text-center py-5">
+        <i class="bi bi-inbox text-muted" style="font-size: 2.5rem;"></i>
+        <p class="text-muted mt-2">No tienes tareas aún. ¡Crea una nueva!</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-clean mb-0">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Prioridad</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (task of recentTasks; track task.id) {
+              <tr>
+                <td class="fw-medium">{{ task.name }}</td>
+                <td class="text-muted">{{ task.description | slice:0:60 }}{{ task.description.length > 60 ? '...' : '' }}</td>
+                <td>
+                  @if (task.priority) {
+                    <span class="badge-priority-high">
+                      <i class="bi bi-arrow-up me-1"></i>Alta
+                    </span>
+                  } @else {
+                    <span class="badge-priority-low">
+                      <i class="bi bi-arrow-down me-1"></i>Normal
+                    </span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

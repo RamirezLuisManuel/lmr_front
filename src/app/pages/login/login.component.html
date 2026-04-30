@@ -1,0 +1,101 @@
+<div class="login-wrapper">
+  <div class="login-card animate-fade-in-up">
+    <!-- Header decorativo -->
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="bi bi-check2-square"></i>
+      </div>
+      <h1 class="login-title">LMRR Tasks</h1>
+      <p class="login-subtitle">Inicia sesión para continuar</p>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-body">
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">
+          <i class="bi bi-person me-1"></i> Usuario
+        </label>
+        <input type="text" id="username" class="form-control"
+               formControlName="username"
+               placeholder="Ingresa tu usuario"
+               [class.is-invalid]="isFieldInvalid('username')"
+               autocomplete="username">
+        @if (isFieldInvalid('username')) {
+          <div class="invalid-feedback">
+            @if (loginForm.get('username')?.errors?.['required']) {
+              El usuario es obligatorio
+            }
+            @if (loginForm.get('username')?.errors?.['minlength']) {
+              Mínimo 3 caracteres
+            }
+            @if (loginForm.get('username')?.errors?.['maxlength']) {
+              Máximo 100 caracteres
+            }
+            @if (loginForm.get('username')?.errors?.['pattern']) {
+              Solo letras, números y guion bajo
+            }
+            @if (loginForm.get('username')?.errors?.['doubleSpaces']) {
+              No se permiten dos espacios consecutivos
+            }
+            @if (loginForm.get('username')?.errors?.['leadingTrailingSpaces']) {
+              No se permiten espacios al inicio ni al final
+            }
+            @if (loginForm.get('username')?.errors?.['injection']) {
+              Contiene caracteres no permitidos
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4">
+        <label for="password" class="form-label">
+          <i class="bi bi-lock me-1"></i> Contraseña
+        </label>
+        <input type="password" id="password" class="form-control"
+               formControlName="password"
+               placeholder="Ingresa tu contraseña"
+               [class.is-invalid]="isFieldInvalid('password')"
+               autocomplete="current-password">
+        @if (isFieldInvalid('password')) {
+          <div class="invalid-feedback">
+            @if (loginForm.get('password')?.errors?.['required']) {
+              La contraseña es obligatoria
+            }
+            @if (loginForm.get('password')?.errors?.['minlength']) {
+              Mínimo 3 caracteres
+            }
+            @if (loginForm.get('password')?.errors?.['maxlength']) {
+              Máximo 200 caracteres
+            }
+            @if (loginForm.get('password')?.errors?.['doubleSpaces']) {
+              No se permiten dos espacios consecutivos
+            }
+            @if (loginForm.get('password')?.errors?.['leadingTrailingSpaces']) {
+              No se permiten espacios al inicio ni al final
+            }
+            @if (loginForm.get('password')?.errors?.['injection']) {
+              Contiene caracteres no permitidos
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Botón -->
+      <button type="submit" class="btn btn-gradient w-100 py-2 rounded-pill"
+              [disabled]="loading" id="btn-login">
+        @if (loading) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+          Iniciando sesión...
+        } @else {
+          <i class="bi bi-box-arrow-in-right me-2"></i>
+          Iniciar Sesión
+        }
+      </button>
+    </form>
+  </div>
+
+  <!-- Decoración de fondo -->
+  <div class="login-bg-decoration"></div>
+</div>

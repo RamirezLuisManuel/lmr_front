@@ -1,0 +1,273 @@
+<div class="container-fluid px-4 py-4 animate-fade-in-up">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="page-title">
+        <i class="bi bi-people me-2" style="color: var(--color-blue-400);"></i>Usuarios
+      </h1>
+      <p class="page-subtitle">Administra los usuarios del sistema</p>
+    </div>
+    <button class="btn btn-gradient rounded-pill px-4" (click)="openCreateModal()" id="btn-new-user">
+      <i class="bi bi-person-plus me-1"></i> Nuevo Usuario
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card-clean overflow-hidden">
+    @if (loading) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success" role="status"></div>
+        <p class="text-muted mt-2">Cargando usuarios...</p>
+      </div>
+    } @else if (users.length === 0) {
+      <div class="text-center py-5">
+        <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+        <p class="text-muted mt-3 mb-1 fw-medium">No hay otros usuarios</p>
+        <p class="text-muted small">Crea un nuevo usuario para comenzar</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-clean mb-0">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Usuario</th>
+              <th>Fecha de Creación</th>
+              <th style="width: 100px;" class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id; let i = $index) {
+              <tr>
+                <td class="text-muted">{{ i + 1 }}</td>
+                <td class="fw-medium">{{ user.name }}</td>
+                <td class="text-muted">{{ user.lastname }}</td>
+                <td>
+                  <span class="username-badge">
+                    <i class="bi bi-at"></i>{{ user.username }}
+                  </span>
+                </td>
+                <td class="text-muted">{{ formatDate(user.created_at) }}</td>
+                <td class="text-center">
+                  <button class="btn btn-soft-danger btn-sm rounded-pill"
+                          (click)="confirmDelete(user)"
+                          title="Eliminar usuario">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <!-- Modal Crear Usuario -->
+  @if (showModal) {
+    <div class="modal-overlay animate-fade-in" (click)="closeModal()">
+      <div class="modal-box animate-fade-in-up" (click)="$event.stopPropagation()">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-plus me-2 text-success"></i>Nuevo Usuario
+          </h5>
+          <button class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <form [formGroup]="userForm" (ngSubmit)="onSubmitUser()">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="userName" class="form-label">Nombre</label>
+              <input type="text" id="userName" class="form-control"
+                     formControlName="name"
+                     placeholder="Nombre del usuario"
+                     [class.is-invalid]="isFieldInvalid('name')">
+              @if (isFieldInvalid('name')) {
+                <div class="invalid-feedback">
+                  @if (userForm.get('name')?.errors?.['required']) {
+                    El nombre es obligatorio
+                  }
+                  @if (userForm.get('name')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (userForm.get('name')?.errors?.['maxlength']) {
+                    Máximo 150 caracteres
+                  }
+                  @if (userForm.get('name')?.errors?.['whitespace']) {
+                    No puede contener solo espacios
+                  }
+                  @if (userForm.get('name')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (userForm.get('name')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (userForm.get('name')?.errors?.['onlyLetters']) {
+                    Solo se permiten letras. No se permiten números ni símbolos
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Apellido -->
+            <div class="mb-3">
+              <label for="userLastname" class="form-label">Apellido</label>
+              <input type="text" id="userLastname" class="form-control"
+                     formControlName="lastname"
+                     placeholder="Apellido del usuario"
+                     [class.is-invalid]="isFieldInvalid('lastname')">
+              @if (isFieldInvalid('lastname')) {
+                <div class="invalid-feedback">
+                  @if (userForm.get('lastname')?.errors?.['required']) {
+                    El apellido es obligatorio
+                  }
+                  @if (userForm.get('lastname')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (userForm.get('lastname')?.errors?.['maxlength']) {
+                    Máximo 250 caracteres
+                  }
+                  @if (userForm.get('lastname')?.errors?.['whitespace']) {
+                    No puede contener solo espacios
+                  }
+                  @if (userForm.get('lastname')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (userForm.get('lastname')?.errors?.['leadingTrailingSpaces']) {
+                    No se permiten espacios al inicio ni al final
+                  }
+                  @if (userForm.get('lastname')?.errors?.['onlyLetters']) {
+                    Solo se permiten letras. No se permiten números ni símbolos
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="userUsername" class="form-label">Nombre de usuario</label>
+              <div class="input-wrapper">
+                <input type="text" id="userUsername" class="form-control"
+                       formControlName="username"
+                       placeholder="Nombre de usuario (sin espacios)"
+                       [class.is-invalid]="isFieldInvalid('username')"
+                       [class.is-valid]="isUsernameValid()">
+                <!-- Indicador de verificación asíncrona -->
+                @if (userForm.get('username')?.pending) {
+                  <span class="checking-indicator">
+                    <span class="spinner-border spinner-border-sm text-secondary"></span>
+                    <small class="ms-1 text-muted">Verificando...</small>
+                  </span>
+                }
+              </div>
+              @if (isFieldInvalid('username')) {
+                <div class="invalid-feedback d-block">
+                  @if (userForm.get('username')?.errors?.['required']) {
+                    El nombre de usuario es obligatorio
+                  }
+                  @if (userForm.get('username')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (userForm.get('username')?.errors?.['maxlength']) {
+                    Máximo 100 caracteres
+                  }
+                  @if (userForm.get('username')?.errors?.['pattern']) {
+                    Solo letras, números y guion bajo. Sin espacios ni caracteres especiales
+                  }
+                  @if (userForm.get('username')?.errors?.['injection']) {
+                    Contiene caracteres no permitidos
+                  }
+                  @if (userForm.get('username')?.errors?.['usernameExists']) {
+                    <span class="text-danger fw-semibold">
+                      <i class="bi bi-x-circle me-1"></i>Este nombre de usuario ya está en uso
+                    </span>
+                  }
+                </div>
+              }
+              @if (isUsernameValid()) {
+                <div class="valid-feedback d-block">
+                  <i class="bi bi-check-circle me-1"></i>Nombre de usuario disponible
+                </div>
+              }
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+              <label for="userPassword" class="form-label">Contraseña</label>
+              <input type="password" id="userPassword" class="form-control"
+                     formControlName="password"
+                     placeholder="Contraseña del usuario"
+                     [class.is-invalid]="isFieldInvalid('password')">
+              @if (isFieldInvalid('password')) {
+                <div class="invalid-feedback">
+                  @if (userForm.get('password')?.errors?.['required']) {
+                    La contraseña es obligatoria
+                  }
+                  @if (userForm.get('password')?.errors?.['minlength']) {
+                    Mínimo 3 caracteres
+                  }
+                  @if (userForm.get('password')?.errors?.['maxlength']) {
+                    Máximo 100 caracteres
+                  }
+                  @if (userForm.get('password')?.errors?.['doubleSpaces']) {
+                    No se permiten dos espacios consecutivos
+                  }
+                  @if (userForm.get('password')?.errors?.['injection']) {
+                    Contiene caracteres no permitidos
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-light rounded-pill px-4" (click)="closeModal()">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-gradient rounded-pill px-4"
+                      [disabled]="submitting || userForm.get('username')?.pending">
+                @if (submitting) {
+                  <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                Crear Usuario
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modal Confirmar eliminación -->
+  @if (showDeleteModal) {
+    <div class="modal-overlay animate-fade-in" (click)="showDeleteModal = false">
+      <div class="modal-box modal-sm animate-fade-in-up" (click)="$event.stopPropagation()">
+        <div class="text-center p-4">
+          <div class="delete-icon mb-3">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+          <h5 class="fw-bold mb-2">¿Eliminar usuario?</h5>
+          <p class="text-muted mb-1">
+            Se eliminará a <strong>{{ userToDelete?.name }} {{ userToDelete?.lastname }}</strong>.
+          </p>
+          <p class="text-muted small mb-4">
+            Solo se puede eliminar si no tiene tareas asignadas.
+          </p>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-light rounded-pill px-4" (click)="showDeleteModal = false">
+              Cancelar
+            </button>
+            <button class="btn btn-danger rounded-pill px-4" (click)="deleteUser()"
+                    [disabled]="submitting">
+              @if (submitting) {
+                <span class="spinner-border spinner-border-sm me-1"></span>
+              }
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
